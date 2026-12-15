@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#101827">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Virtual Band">
+<title>Virtual Band — Unplugged</title>
+<style>
+:root{color-scheme:dark;--bg:#0a1120;--panel:#151f33;--panel2:#202e48;--line:#35445f;--txt:#f4f7ff;--muted:#aab7cc;--accent:#70e0aa;--blue:#83b7ff}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#1a2943 0,#0b1220 55%,#080d17 100%);color:var(--txt);font:16px system-ui,-apple-system,BlinkMacSystemFont,sans-serif}
+button,input,select,textarea{font:inherit}button{border:1px solid var(--line);background:var(--panel2);color:var(--txt);border-radius:11px;padding:10px 13px;font-weight:650;cursor:pointer}button:disabled{opacity:.35;cursor:not-allowed}button.primary{background:var(--accent);color:#092016;border-color:var(--accent)}button.ghost{background:transparent}
+main{max-width:1100px;margin:auto;padding:18px 14px 48px}.top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}h1{font-size:clamp(27px,5vw,37px);margin:0;letter-spacing:.02em}.sub{color:var(--muted);font-size:13px;margin-top:3px}.pill{border:1px solid #397b60;color:var(--accent);border-radius:99px;padding:5px 9px;font-size:11px;font-weight:750;letter-spacing:.05em}
+.panel{background:linear-gradient(180deg,#18243a,#131d30);border:1px solid var(--line);border-radius:18px;padding:16px;margin:14px 0;box-shadow:0 12px 34px #0002}.panelhead{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}.panelhead h2{font-size:18px;margin:0}.muted,.hint{color:var(--muted)}.hint{font-size:12px;line-height:1.5}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.grid3{grid-template-columns:repeat(3,minmax(0,1fr))}.field label{display:block;font-size:12px;color:var(--muted);margin:0 0 5px}.field input,.field select,.field textarea{width:100%;background:#0c1628;color:var(--txt);border:1px solid var(--line);border-radius:10px;padding:10px}.field textarea{resize:vertical;line-height:1.5}
+.profilegrid{display:grid;grid-template-columns:1fr 1fr 1.4fr;gap:11px;margin-top:13px}.profilebox{background:#0d1729;border:1px solid #2c3a54;border-radius:12px;padding:11px}.profilebox .label{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}.profilebox strong{display:block;margin-top:4px}
+.songrow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;border-top:1px solid var(--line);padding:12px 0}.songname{font-weight:750}.songmeta{font-size:12px;color:var(--muted);margin-top:3px}.songactions{display:flex;gap:6px;flex-wrap:wrap}.songactions button{padding:7px 9px;font-size:12px}
+.empty{padding:25px 8px;text-align:center;color:var(--muted)}.tag{display:inline-block;border:1px solid #3a4b69;border-radius:99px;padding:3px 7px;font-size:11px;color:#c9d7ef;margin-right:4px}
+.hidden{display:none!important}
+.performhero{background:linear-gradient(135deg,#0c1729,#172944);border:1px solid #354967;border-radius:16px;padding:17px;margin-top:13px}.performtitle{font-size:clamp(24px,5vw,34px);font-weight:850;line-height:1.1;margin:4px 0}.artist{font-size:13px;color:var(--muted)}.metrics{display:flex;gap:10px;flex-wrap:wrap;margin-top:15px}.metric{min-width:100px;background:#ffffff0a;border:1px solid #ffffff17;border-radius:11px;padding:9px 12px}.metric small{display:block;font-size:10px;color:var(--muted);letter-spacing:.07em}.metric strong{font-size:23px;color:var(--accent)}
+.lyrics{white-space:pre-wrap;line-height:1.8;font-size:19px;min-height:160px;background:#0b1526;border:1px solid #2a3953;border-radius:13px;padding:16px;margin-top:12px;overflow-wrap:anywhere}.lyrics.emptylyrics{color:#8290a8;font-style:italic}
+.toolbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.spacer{flex:1}
+#performance.phone .lyrics{font-size:16px;line-height:1.55;padding:12px}#performance.hud{background:#05080e;border-color:#263348}#performance.hud .lyrics{font-size:clamp(22px,4vw,32px);line-height:1.65;text-align:center;background:#05080e;border:0;padding:18px 5px;min-height:45vh}#performance.hud .performhero{background:#05080e;border:0;text-align:center;padding:8px}#performance.hud .performtitle{font-size:25px}#performance.hud .metrics{justify-content:center;margin-top:8px}#performance.hud .metric{min-width:80px;padding:5px 8px}#performance.hud .metric strong{font-size:19px}#performance.hud .hidehud{display:none!important}
+.status{font-size:12px;color:var(--muted);min-height:18px;margin-top:8px}
+@media(max-width:650px){.profilegrid{grid-template-columns:1fr 1fr}.profilegrid .wide{grid-column:1/-1}.grid3{grid-template-columns:1fr 1fr}.songrow{grid-template-columns:1fr}.songactions{justify-content:flex-start}}
+@media(max-width:390px){.grid,.grid3{grid-template-columns:1fr}.metrics{gap:6px}.metric{min-width:85px}}
+</style>
+</head>
+<body>
+<main>
+<header class="top">
+ <div><h1>VIRTUAL BAND</h1><div class="sub">UNPLUGGED · Your personal live songbook</div></div>
+ <div class="pill">FREE · LOCAL-FIRST</div>
+</header>
+
+<section class="panel" id="profilePanel">
+ <div class="panelhead"><div><h2>Singer profile</h2><div class="hint">Used as the starting point when recommending a singing key.</div></div><span class="tag">Saved on this device</span></div>
+ <div class="profilegrid">
+  <div class="profilebox"><div class="label">Singer</div><strong id="profileGenderText">Male</strong></div>
+  <div class="profilebox"><div class="label">Voice type</div><strong id="profileVoiceText">Tenor</strong></div>
+  <div class="profilebox wide"><div class="field"><label for="profileGender">Singer</label><select id="profileGender"><option value="male">Male</option><option value="female">Female</option></select></div><div class="field" style="margin-top:8px"><label for="profileVoice">Voice classification</label><select id="profileVoice"></select></div></div>
+ </div>
+ <div class="hint" style="margin-top:10px">Voice type is a useful starting point, not a precise range measurement. We can refine recommendations when we establish your comfortable lowest and highest notes.</div>
+</section>
+
+<section class="panel">
+ <div class="panelhead"><div><h2>My expanding setlist</h2><div class="hint">Add songs over time. Each song keeps its own instrument, keys, capo and lyrics.</div></div><button class="primary" id="addSong">＋ Add song</button></div>
+ <div id="songList"><div class="empty">Your setlist is ready. Add your first song.</div></div>
+ <div class="toolbar" style="margin-top:10px"><button id="exportData">Export setlist backup</button><label for="importData" class="hint" style="cursor:pointer">Import backup</label><input id="importData" type="file" accept="application/json" class="hidden"></div>
+ <div class="hint">Your songbook is stored in this browser on this device. Export a backup occasionally before clearing browser data or changing devices.</div>
+</section>
+
+<section class="panel hidden" id="songEditor">
+ <div class="panelhead"><h2 id="editorHeading">Add a song</h2><button class="ghost" id="closeEditor">Close</button></div>
+ <div class="grid" style="margin-top:13px">
+  <div class="field"><label for="songTitle">Song title</label><input id="songTitle" placeholder="Wonderful Tonight"></div>
+  <div class="field"><label for="songArtist">Artist / songwriter</label><input id="songArtist" placeholder="Eric Clapton"></div>
+ </div>
+ <div class="grid grid3" style="margin-top:11px">
+  <div class="field"><label for="instrument">You are playing</label><select id="instrument"><option>Acoustic guitar</option><option>Piano</option><option>Ukulele</option></select></div>
+  <div class="field"><label for="originalKey">Original recording key</label><select id="originalKey"></select></div>
+  <div class="field"><label for="singingKey">Your singing key</label><select id="singingKey"></select></div>
+ </div>
+ <div class="grid grid3" style="margin-top:11px">
+  <div class="field" id="capoField"><label for="capo">Guitar capo</label><select id="capo"></select></div>
+  <div class="field"><label for="chordShapes">Chord shapes / tuning (optional)</label><input id="chordShapes" placeholder="e.g. G shapes, standard tuning"></div>
+  <div class="field"><label for="recommendedKey">Recommended key</label><select id="recommendedKey"></select></div>
+ </div>
+ <div class="hint" id="keyHint" style="margin-top:8px">Choose the key that feels best for your voice. The recommended key is a suggestion, not an automatic vocal-range calculation.</div>
+ <div class="field" style="margin-top:12px"><label for="lyrics">Lyrics, chord cues and performance notes</label><textarea id="lyrics" rows="9" placeholder="Add lyrics and your own chord cues here…"></textarea></div>
+ <div class="toolbar" style="justify-content:flex-end;margin-top:12px"><button id="cancelEdit">Cancel</button><button class="primary" id="saveSong">Save song</button></div>
+ <div class="status" id="editorStatus"></div>
+</section>
+
+<section class="panel" id="performance">
+ <div class="panelhead"><div><h2>Performance mode</h2><div class="hint">A clear view of what you need while playing unplugged.</div></div><div class="toolbar"><select id="deviceMode" aria-label="Display layout" style="width:auto"><option value="ipad">iPad</option><option value="iphone">iPhone</option><option value="glasses">Glasses preview</option></select><button id="fullscreen">Full screen</button></div></div>
+ <div id="noSong" class="empty">Open a song from your setlist to see its performance information.</div>
+ <div id="performanceContent" class="hidden">
+  <div class="performhero">
+   <div class="artist" id="pArtist"></div><div class="performtitle" id="pTitle"></div>
+   <div class="metrics">
+    <div class="metric"><small>SINGING KEY</small><strong id="pSingingKey">—</strong></div>
+    <div class="metric" id="pCapoMetric"><small>CAPO</small><strong id="pCapo">—</strong></div>
+    <div class="metric"><small>INSTRUMENT</small><strong id="pInstrument" style="font-size:16px">—</strong></div>
+    <div class="metric hidehud"><small>ORIGINAL KEY</small><strong id="pOriginalKey">—</strong></div>
+   </div>
+  </div>
+  <div class="toolbar hidehud" style="margin-top:13px"><strong>Lyrics & cues</strong><span class="spacer"></span><button id="prevSong">← Previous</button><button id="nextSong">Next →</button></div>
+  <div id="pLyrics" class="lyrics emptylyrics">No lyrics or notes have been added to this song yet.</div>
+  <div class="toolbar hidehud" style="justify-content:flex-end;margin-top:10px"><button id="editOpenSong">Edit song</button></div>
+ </div>
+</section>
+<div class="hint">Prototype note: this version is an unplugged songbook and performance display. It does not yet provide audio playback, automatic key detection, capo/chord transposition, or actual smart-glasses connectivity. Glasses preview shows the intended simplified layout; hardware support depends on the glasses model.</div>
+</main>
+<script>
+(()=>{
+const $=id=>document.getElementById(id);
+const keys=['C','C♯ / D♭','D','D♯ / E♭','E','F','F♯ / G♭','G','G♯ / A♭','A','A♯ / B♭','B'];
+const voices={male:[['bass','Bass'],['baritone','Baritone'],['tenor','Tenor'],['countertenor','Countertenor']],female:[['contralto','Contralto'],['alto','Alto'],['mezzo-soprano','Mezzo-soprano'],['soprano','Soprano']]};
+let profile={gender:'male',voice:'tenor'},songs=[],activeId=null,editingId=null;
+const id=()=>('song-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,7));
+try{profile={...profile,...JSON.parse(localStorage.getItem('vb_profile_v3')||'{}')}}catch(e){}
+try{songs=JSON.parse(localStorage.getItem('vb_songs_v3')||'[]')}catch(e){songs=[]}
+const persist=()=>localStorage.setItem('vb_songs_v3',JSON.stringify(songs));
+function fillKeySelect(el,value){el.innerHTML='';keys.forEach(k=>el.add(new Option(k,k)));el.value=value||'G'}
+function renderProfile(){
+ $('profileGender').value=profile.gender;
+ const sel=$('profileVoice');sel.innerHTML='';voices[profile.gender].forEach(([v,l])=>sel.add(new Option(l,v)));
+ if(!voices[profile.gender].some(([v])=>v===profile.voice))profile.voice=voices[profile.gender][0][0];
+ sel.value=profile.voice;$('profileGenderText').textContent=profile.gender==='male'?'Male':'Female';$('profileVoiceText').textContent=sel.options[sel.selectedIndex].text;
+ localStorage.setItem('vb_profile_v3',JSON.stringify(profile));
+}
+function renderList(){
+ const root=$('songList');root.innerHTML='';
+ if(!songs.length){root.innerHTML='<div class="empty">Your setlist is ready. Add your first song.</div>';return}
+ songs.forEach((s,i)=>{
+  const row=document.createElement('div');row.className='songrow';
+  const info=document.createElement('div'),name=document.createElement('div'),meta=document.createElement('div');
+  name.className='songname';name.textContent=(i+1)+'. '+s.title;meta.className='songmeta';
+  meta.textContent=[s.artist,s.instrument,'Sing in '+(s.singingKey||s.key||'—'),s.instrument==='Acoustic guitar'?'Capo '+(s.capo==='0'?'off':s.capo):''].filter(Boolean).join(' · ');
+  info.append(name,meta);
+  const actions=document.createElement('div');actions.className='songactions';
+  [['Open',()=>openSong(s.id)],['↑',()=>moveSong(i,-1)],['↓',()=>moveSong(i,1)],['Edit',()=>editSong(s.id)],['Delete',()=>deleteSong(s.id)]].forEach(([label,fn])=>{const b=document.createElement('button');b.textContent=label;b.addEventListener('click',fn);actions.append(b)});
+  row.append(info,actions);root.append(row);
+ });
+}
+function showEditor(song=null){
+ editingId=song?song.id:null;$('editorHeading').textContent=song?'Edit song':'Add a song';
+ $('songTitle').value=song?.title||'';$('songArtist').value=song?.artist||'';
+ $('instrument').value=song?.instrument||'Acoustic guitar';
+ fillKeySelect($('originalKey'),song?.originalKey||song?.key||'G');
+ fillKeySelect($('singingKey'),song?.singingKey||song?.key||'G');
+ fillKeySelect($('recommendedKey'),song?.recommendedKey||song?.singingKey||song?.key||'G');
+ $('capo').innerHTML='';for(let n=0;n<=12;n++)$('capo').add(new Option(n===0?'No capo':'Fret '+n,String(n)));
+ $('capo').value=song?.capo??'0';$('chordShapes').value=song?.chordShapes||'';$('lyrics').value=song?.lyrics||'';
+ capoVisibility();$('songEditor').classList.remove('hidden');$('songEditor').scrollIntoView({behavior:'smooth',block:'start'});
+}
+function capoVisibility(){$('capoField').classList.toggle('hidden',$('instrument').value!=='Acoustic guitar')}
+function saveSong(){
+ const title=$('songTitle').value.trim();if(!title){$('editorStatus').textContent='Please enter a song title.';$('songTitle').focus();return}
+ const old=songs.find(s=>s.id===editingId);
+ const song={id:editingId||id(),title,artist:$('songArtist').value.trim(),instrument:$('instrument').value,originalKey:$('originalKey').value,singingKey:$('singingKey').value,recommendedKey:$('recommendedKey').value,capo:$('capo').value,chordShapes:$('chordShapes').value.trim(),lyrics:$('lyrics').value};
+ if(old){songs=songs.map(s=>s.id===editingId?song:s)}else songs.push(song);
+ persist();renderList();$('songEditor').classList.add('hidden');if(activeId===song.id)openSong(song.id);else if(!activeId)openSong(song.id);
+}
+function openSong(songId){
+ const s=songs.find(x=>x.id===songId);if(!s)return;activeId=songId;
+ $('noSong').classList.add('hidden');$('performanceContent').classList.remove('hidden');
+ $('pArtist').textContent=s.artist||'';$('pTitle').textContent=s.title;$('pSingingKey').textContent=s.singingKey||s.key||'—';
+ $('pOriginalKey').textContent=s.originalKey||s.key||'—';$('pInstrument').textContent=s.instrument;
+ $('pCapoMetric').classList.toggle('hidden',s.instrument!=='Acoustic guitar');$('pCapo').textContent=s.capo==='0'?'None':'Fret '+s.capo;
+ const lyric=$('pLyrics');lyric.textContent=s.lyrics||'No lyrics or notes have been added to this song yet.';lyric.classList.toggle('emptylyrics',!s.lyrics);
+}
+function editSong(songId){const s=songs.find(x=>x.id===songId);if(s)showEditor(s)}
+function deleteSong(songId){const s=songs.find(x=>x.id===songId);if(!s||!confirm('Delete "'+s.title+'" from your setlist?'))return;songs=songs.filter(x=>x.id!==songId);if(activeId===songId){activeId=null;$('performanceContent').classList.add('hidden');$('noSong').classList.remove('hidden')}persist();renderList()}
+function moveSong(i,delta){const j=i+delta;if(j<0||j>=songs.length)return;[songs[i],songs[j]]=[songs[j],songs[i]];persist();renderList()}
+function adjacent(delta){const i=songs.findIndex(s=>s.id===activeId),j=i+delta;if(j>=0&&j<songs.length)openSong(songs[j].id)}
+function applyMode(){const mode=$('deviceMode').value,p=$('performance');p.classList.toggle('phone',mode==='iphone');p.classList.toggle('hud',mode==='glasses')}
+$('profileGender').addEventListener('change',()=>{profile.gender=$('profileGender').value;renderProfile()});
+$('profileVoice').addEventListener('change',()=>{profile.voice=$('profileVoice').value;renderProfile()});
+$('addSong').onclick=()=>showEditor();$('closeEditor').onclick=$('cancelEdit').onclick=()=>$('songEditor').classList.add('hidden');
+$('saveSong').onclick=saveSong;$('instrument').onchange=capoVisibility;$('deviceMode').onchange=applyMode;
+$('prevSong').onclick=()=>adjacent(-1);$('nextSong').onclick=()=>adjacent(1);
+$('editOpenSong').onclick=()=>activeId&&editSong(activeId);
+$('fullscreen').onclick=()=>{const el=$('performance');if(el.requestFullscreen)el.requestFullscreen().catch(()=>{});};
+$('exportData').onclick=()=>{const data={app:'Virtual Band Unplugged',version:3,profile,songs};const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='virtual-band-setlist-backup.json';a.click();URL.revokeObjectURL(a.href)};
+$('importData').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const data=JSON.parse(await f.text());if(!Array.isArray(data.songs))throw Error('This file is not a Virtual Band setlist backup.');if(confirm('Replace the current setlist with '+data.songs.length+' imported songs?')){songs=data.songs; if(data.profile)profile=data.profile;persist();localStorage.setItem('vb_profile_v3',JSON.stringify(profile));renderProfile();renderList();activeId=null;$('performanceContent').classList.add('hidden');$('noSong').classList.remove('hidden')}}catch(err){alert('Could not import backup: '+err.message)}e.target.value=''};
+renderProfile();renderList();applyMode();
+})();
+</script>
+<script>
+if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./service-worker.js").catch(err => {
+      console.warn("Virtual Band offline setup was not available:", err);
+    });
+  });
+}
+</script>
+</body></html>

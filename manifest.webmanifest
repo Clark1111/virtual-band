@@ -1,0 +1,19 @@
+{
+  "name": "Virtual Band \u2014 Unplugged",
+  "short_name": "Virtual Band",
+  "description": "Your personal unplugged songbook and live performance companion.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#0a1120",
+  "theme_color": "#101827",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
